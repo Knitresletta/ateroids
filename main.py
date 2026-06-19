@@ -13,6 +13,7 @@ def main():
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     while True:
         log_state()
+        player.update(dt)
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
@@ -20,7 +21,7 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        dt += clock.tick(60) / 1000.0
+        dt = clock.tick(60) / 1000.0
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
